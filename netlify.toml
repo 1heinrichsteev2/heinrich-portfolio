@@ -1,0 +1,16 @@
+# Netlify configuration for Next.js 15 (App Router)
+#
+# IMPORTANT: Do NOT set a `publish` directory here. The official Next.js Runtime
+# (@netlify/plugin-nextjs) detects and configures the correct publish/output
+# location automatically. Hardcoding `publish = ".next"` causes the deploy to
+# fail because Netlify then tries to serve the raw build folder as static files.
+
+[build]
+  command = "npm run build"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  # Pin a modern Node version so the build matches local development.
+  NODE_VERSION = "20"
